@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /userProfiles/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) &&
+        (request.resource.data.role == 'pending' ||
+          (request.resource.data.role == 'admin' &&
+            request.auth.token.email_verified == true));
+      allow update: if isOwner(uid) &&
+        (
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['name', 'email', 'accountType', 'createdAt', 'verificationSentAt', 'updatedAt']) ||
+          (
+            resource.data.role == 'pending' &&
+            request.resource.data.role == 'admin' &&
+            request.auth.token.email_verified == true &&
+            request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['role', 'updatedAt'])
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /users/{uid}/{document=**} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // ATLAS anonymous sessions share one school workspace. Any visitor who
+    // can create an anonymous Firebase account can read and change this data.
+    match /shared/atlas/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

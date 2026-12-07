@@ -1,0 +1,37 @@
+/* Hand-written dark-mode corrections (the generated dark.css cannot infer these). */
+@media screen{
+  html[data-theme="dark"] .navlist button.active{ color:#1D2430; }
+  .sidebar-theme{ padding:10px 20px 0; }
+  .theme-toggle{ width:100%; display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#DCE6F2; font:inherit; font-size:13px; font-weight:600; cursor:pointer; transition:background .15s, border-color .15s; }
+  .theme-toggle:hover{ background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.32); }
+
+  /* inline light colours still present in templates and index.html */
+  html[data-theme="dark"] [style*="#F9EEEF"], html[data-theme="dark"] [style*="#F5E4E6"], html[data-theme="dark"] [style*="#FBEAEA"]{ background:#35202A !important; border-color:#6B3340 !important; }
+  html[data-theme="dark"] [style*="#EEF3F8"]{ background:#17283D !important; border-color:#2C4560 !important; color:#CFE0F3 !important; }
+  html[data-theme="dark"] [style*="#F7F4E9"], html[data-theme="dark"] [style*="#EFEAD9"]{ background:#1C2839 !important; }
+  html[data-theme="dark"] [style*="background:#fff"], html[data-theme="dark"] [style*="background: #fff"]{ background:var(--panel) !important; }
+  html[data-theme="dark"] [style*="color:#2E7D46"]{ color:#5CC28A !important; }
+  html[data-theme="dark"] .btn.gold, html[data-theme="dark"] .btn.gold:hover{ color:#1D2430 !important; }
+  html[data-theme="dark"] .tag.gold{ color:#F3D58A; }
+  html[data-theme="dark"] .break-group-card{ background:linear-gradient(145deg,#172536,#141f2e); border-color:#34485d; }
+  html[data-theme="dark"] .break-grade-chip{ background:#172131; border-color:#34485d; color:#b8c5d5; }
+  html[data-theme="dark"] .break-grade-chip:has(input:checked){ background:#17323a; border-color:#34727a; color:#bdf5fa; }
+  html[data-theme="dark"] .break-rule{ background:#1b2939; }
+  html[data-theme="dark"] .break-rule strong{ color:#d5e5f2; }
+  html[data-theme="dark"] .fs-section-header{ background:linear-gradient(110deg,#1b2c3d,#202940) !important; border-bottom-color:#34485d; }
+  html[data-theme="dark"] .fs-section-title{ color:#e7f0f8; }
+  html[data-theme="dark"] .fs-section-school{ color:#c0d7e8; }
+  html[data-theme="dark"] .fs-section-meta{ color:#9baec1; }
+  html[data-theme="dark"] .fs-doc table td.fs-time-cell{ background:#1b2939; color:#d8e8f4; }
+  html[data-theme="dark"] .fs-time-cell small{ color:#9baec1; }
+  html[data-theme="dark"] .fs-subject-name{ color:#e1edf6; }
+  html[data-theme="dark"] .fs-teacher-name{ color:#aab8c8; }
+  html[data-theme="dark"] .fs-teacher-name.is-unassigned{ color:#ff9ba7; }
+  html[data-theme="dark"] .fs-doc table td.fs-class-empty{ color:#68788b; }
+  html[data-theme="dark"] .fs-doc tr.fs-break td{ background:#25515a !important; color:#d7fbff; }
+  html[data-theme="dark"] .fs-doc tr.fs-lunch td{ background:#393552 !important; color:#ece8ff; }
+  html[data-theme="dark"] .class-program-header{ border-color:#42617d; }
+  html[data-theme="dark"] .class-program-title{ background:#1b3444; color:#e7f4fb; }
+  html[data-theme="dark"] .class-program-adviser{ background:#1b2939; border-top-color:#34485d; color:#d8e8f4; }
+  html[data-theme="dark"] .fs-doc table thead th.fs-time-heading{ background:#1b3444 !important; color:#8ce4ef; }
+}
